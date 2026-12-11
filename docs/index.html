@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-ui-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="把 Clawd 和欢迎栏留在全屏 Claude Code 顶部。">
+  <title>clawd-always-on-top</title>
+  <link rel="stylesheet" href="notion.css">
+  <link rel="stylesheet" href="clawd.css">
+  <script src="clawd.js" defer></script>
+</head>
+<body>
+  <nav class="topline" aria-label="项目导航" data-label-zh="项目导航" data-label-en="Project navigation">
+    <a href="https://github.com/kohaku4yz/clawd-always-on-top">GitHub</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="active" data-lang-set="zh" aria-pressed="true" lang="zh-CN">中文</button>
+      <button type="button" data-lang-set="en" aria-pressed="false" lang="en">English</button>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="page-header">
+      <div class="page-icon" aria-hidden="true"><span class="clawd"></span></div>
+      <h1>clawd-always-on-top</h1>
+      <blockquote class="subtitle" lang="en">Dario doesn't know his Claude is always on top.</blockquote>
+      <p class="lede" data-lang-only="zh">全屏 Claude Code 在下面滚动，Clawd和欢迎栏留在顶部。</p>
+      <p class="lede" data-lang-only="en">Keep Clawd and the welcome header in view while fullscreen Claude Code scrolls below.</p>
+    </header>
+
+    <figure class="scroll-demo">
+      <picture>
+        <source media="(max-width: 600px)" srcset="demo/synthetic-scroll-mobile-final.png"
+          width="532" height="625" data-still="demo/synthetic-scroll-mobile-final.png" data-motion="demo/synthetic-scroll-mobile.gif">
+        <img id="scroll-demo" src="demo/synthetic-scroll-final.png" width="1034" height="328"
+          data-still="demo/synthetic-scroll-final.png" data-motion="demo/synthetic-scroll.gif"
+          alt="合成终端输出对比。置顶版的Clawd始终留在顶部。"
+          data-alt-zh="合成终端输出对比。置顶版的Clawd始终留在顶部。"
+          data-alt-en="Synthetic terminal output with and without the wrapper. Clawd stays at the top in the wrapped session.">
+      </picture>
+      <figcaption>
+        <span data-lang-only="zh">两边运行同一个合成终端程序。置顶版的四行标题始终可见。</span>
+        <span data-lang-only="en">Both sessions run the same synthetic terminal program. The wrapper keeps the four-row header in view.</span>
+        <button type="button" id="demo-toggle" aria-controls="scroll-demo" hidden>播放演示</button>
+      </figcaption>
+    </figure>
+
+    <section aria-labelledby="palette-heading">
+      <h2 id="palette-heading"><span data-lang-only="zh">给Clawd换个颜色</span><span data-lang-only="en">Give Clawd a new color</span></h2>
+      <fieldset class="palette" disabled>
+        <legend class="sr-only"><span data-lang-only="zh">Clawd颜色</span><span data-lang-only="en">Clawd color</span></legend>
+        <label class="swatch" style="--swatch:#D77757"><input type="radio" name="clawd-color" value="" data-color="#D77757" checked><span><span class="swatch-art" aria-hidden="true"><i class="clawd"></i></span><b>Original</b></span></label>
+        <label class="swatch" style="--swatch:#E8E8E8"><input type="radio" name="clawd-color" value="#E8E8E8"><span><span class="swatch-art" aria-hidden="true"><i class="clawd"></i></span><b>Milk</b></span></label>
+        <label class="swatch" style="--swatch:#F2D36B"><input type="radio" name="clawd-color" value="#F2D36B"><span><span class="swatch-art" aria-hidden="true"><i class="clawd"></i></span><b>Yuzu</b></span></label>
+        <label class="swatch" style="--swatch:#A6C98A"><input type="radio" name="clawd-color" value="#A6C98A"><span><span class="swatch-art" aria-hidden="true"><i class="clawd"></i></span><b>Matcha</b></span></label>
+        <label class="swatch" style="--swatch:#8ECBE8"><input type="radio" name="clawd-color" value="#8ECBE8"><span><span class="swatch-art" aria-hidden="true"><i class="clawd"></i></span><b>Sky</b></span></label>
+        <label class="swatch" style="--swatch:#B9A0E8"><input type="radio" name="clawd-color" value="#B9A0E8"><span><span class="swatch-art" aria-hidden="true"><i class="clawd"></i></span><b>Lavender</b></span></label>
+      </fieldset>
+
+      <div class="terminal-preview" aria-hidden="true">
+        <span id="preview-clawd" class="clawd"></span>
+        <span><strong>Claude Code</strong><small>/scratch/demo</small></span>
+      </div>
+    </section>
+
+    <section class="run" aria-labelledby="run-heading">
+      <h2 id="run-heading"><span data-lang-only="zh">运行</span><span data-lang-only="en">Run</span></h2>
+      <p data-lang-only="zh">克隆仓库，在 Claude Code 中用 <code>/tui fullscreen</code> 开启全屏，再从仓库目录运行：</p>
+      <p data-lang-only="en">Clone the repository, enable fullscreen with <code>/tui fullscreen</code> in Claude Code, then run from the repo directory:</p>
+      <div class="code-wrap">
+        <button class="copy" type="button" hidden>复制</button>
+        <pre><code id="run-command">python3 clawd_top.py -- claude</code></pre>
+        <span class="sr-only copy-status" role="status"></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="compatibility-heading">
+      <h2 id="compatibility-heading"><span data-lang-only="zh">兼容性</span><span data-lang-only="en">Compatibility</span></h2>
+      <ul data-lang-only="zh">
+        <li>需要 Linux 或 WSL2、Python 3.10+ 和全屏 Claude Code。Alpha 阶段用 Windows Terminal / WSL2 和 Claude Code 2.1.296 验证过隔离会话。其他版本与终端尚未验证。</li>
+        <li>顶部只保留启动时的欢迎栏快照，之后换模型或动画不会同步。窄终端或不支持的欢迎布局会使用备用图案。自定义颜色在低色深终端使用近似值。</li>
+        <li>历史在 Claude Code 内滚动。</li>
+      </ul>
+      <ul data-lang-only="en">
+        <li>Requires Linux or WSL2, Python 3.10+, and fullscreen Claude Code. This alpha was checked in isolated sessions with Claude Code 2.1.296 on Windows Terminal and WSL2. Other versions and other terminals remain unverified.</li>
+        <li>The pinned header is a startup snapshot. Later model changes and animation stay in the child session. Narrow terminals or unsupported welcome layouts use fallback artwork. Lower-color terminals approximate custom colors.</li>
+        <li>History scrolls inside Claude Code.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="license-heading">
+      <h2 id="license-heading"><span data-lang-only="zh">License</span><span data-lang-only="en">License</span></h2>
+      <p data-lang-only="zh"><a href="https://github.com/kohaku4yz/clawd-always-on-top/blob/main/LICENSE">MPL-2.0</a> © kohaku4yz.</p>
+      <p data-lang-only="en"><a href="https://github.com/kohaku4yz/clawd-always-on-top/blob/main/LICENSE">MPL-2.0</a> © kohaku4yz.</p>
+      <p data-lang-only="zh">Claude Code 品牌和 Clawd 图案的权利归 Anthropic。本项目是独立作品。参见 <a href="https://github.com/kohaku4yz/clawd-always-on-top/blob/main/THIRD-PARTY.md">第三方权利声明</a>。</p>
+      <p data-lang-only="en">Anthropic retains the rights to Claude Code branding and Clawd artwork. This is an independent project. See the <a href="https://github.com/kohaku4yz/clawd-always-on-top/blob/main/THIRD-PARTY.md">third-party notices</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
